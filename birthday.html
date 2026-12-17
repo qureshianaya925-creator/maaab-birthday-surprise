@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Maa'ab 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ffdce9;--lav:#e9ddff;--blue:#deefff;
+  --yellow:#fff0bd;--cream:#fffaf3;--text:#795b70;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  font-family:Quicksand,sans-serif;color:var(--text);
+  background:linear-gradient(135deg,#ffe5ee,#eee5ff,#e1f3ff);
+  overflow-x:hidden;
+}
+.page{
+  display:none;min-height:100vh;padding:35px 16px 100px;
+  align-items:center;justify-content:center;text-align:center;
+}
+.page.active{display:flex;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{
+  width:min(94vw,680px);padding:30px 22px;
+  background:rgba(255,250,246,.94);
+  border:2px solid white;border-radius:30px;
+  box-shadow:0 12px 35px #aa78a022;
+}
+h1{font:400 clamp(2rem,7vw,3.4rem) Pacifico,cursive;color:#cf83a5}
+h2{color:#cf83a5}
+p{line-height:1.8;font-size:1.04rem}
+.decor{font-size:2rem;letter-spacing:7px;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+button,input{font:inherit}
+.btn{
+  border:0;border-radius:30px;padding:13px 24px;margin:7px;
+  background:#f4b8d0;color:#754b64;font-weight:700;
+  box-shadow:0 5px 0 #df9bb8;cursor:pointer;
+}
+.btn.alt{background:#ded0fa;box-shadow:0 5px 0 #c5b1ed}
+.btn:hover{transform:translateY(-2px)}
+input{
+  display:block;margin:18px auto;padding:14px;
+  width:min(250px,90%);border:2px solid #f2c4d7;
+  border-radius:20px;text-align:center;font-size:1.2rem;
+  letter-spacing:5px;outline:none;
+}
+.gif{
+  display:block;width:min(240px,70vw);height:210px;
+  object-fit:contain;margin:12px auto;border-radius:18px;
+}
+.stickers{font-size:2.6rem;line-height:2}
+.progress{
+  display:none;position:fixed;top:12px;left:50%;
+  transform:translateX(-50%);width: min(260px,75vw);
+  height:7px;background:#ffffff99;border-radius:20px;z-index:5;
+}
+.fill{height:100%;width:0;background:#e99bb9;border-radius:20px;transition:.3s}
+.nav{
+  display:none;position:fixed;bottom:12px;left:0;right:0;
+  justify-content:center;gap:10px;z-index:5;
+}
+.balloon{display:inline-block;font-size:3.5rem;animation:float 3s infinite}
+.balloon:nth-child(even){animation-delay:.8s}
+@keyframes float{50%{transform:translateY(-18px)}}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.note{
+  padding:18px 8px;min-height:80px;border:0;border-radius:18px;
+  background:var(--yellow);color:var(--text);font-weight:700;cursor:pointer;
+}
+.note:nth-child(2n){background:var(--lav)}
+.note:nth-child(3n){background:var(--blue)}
+#noteMessage{background:white;padding:16px;border-radius:18px;margin-top:15px;min-height:55px}
+.letter{text-align:left;background:#fffdf7;border:2px dashed #e8b3c8;border-radius:20px;padding:20px;line-height:1.9}
+.quiz-option{
+  display:block;width:100%;padding:13px;margin:9px 0;
+  border:2px solid #f4c7d9;background:white;color:var(--text);
+  border-radius:18px;cursor:pointer;
+}
+.quiz-option.selected{background:#ffe1ed;border-color:#df91b2}
+@media(max-width:450px){.card{padding:23px 15px}.nav .btn{padding:12px 17px}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"><div class="fill" id="fill"></div></div>
+
+<!-- 1 PASSWORD -->
+<section class="page active" id="p0">
+<div class="card">
+<div class="decor">🎀 ✨ 💗 ✨ 🎀</div>
+<div style="font-size:4rem">💌</div>
+<h1>A little surprise awaits...</h1>
+<p>Someone special has a birthday surprise waiting for her!</p>
+<p>Enter the secret code to open it ♡</p>
+<input id="password" type="password" maxlength="4" placeholder="••••">
+<button class="btn" onclick="unlock()">Open my surprise ♡</button>
+<p id="error" style="color:#d16f99"></p>
+<small>Hint: Four little numbers 🎀</small>
+</div>
+</section>
+
+<!-- 2 WELCOME -->
+<section class="page" id="p1">
+<div class="card">
+<div class="decor">🎀 🌷 ✨ 🌷 🎀</div>
+<h1>Happy Birthday Maa'ab!</h1>
+<img class="gif" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Cute cat animation">
+<p>Today is all about YOU!</p>
+<p>May your day be filled with happiness, laughter, love and the sweetest little moments. You deserve all the lovely things in the world. 💗</p>
+<div class="stickers">🎂 🎈 💝</div>
+</div>
+</section>
+
+<!-- 3 CATS -->
+<section class="page" id="p2">
+<div class="card">
+<div class="decor">🐾 🎀 🐾</div>
+<h1>It's a cat party!</h1>
+<img class="gif" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Funny cat GIF">
+<p>Even the cats are celebrating YOU!</p>
+<p>Sending you a whole bunch of tiny paws, happy dances and birthday love. 🐱</p>
+<div class="stickers">🐱 🐈 🐾</div>
+</div>
+</section>
+
+<!-- 4 BALLOONS -->
+<section class="page" id="p3">
+<div class="card">
+<div class="decor">☁️ 💗 ☁️</div>
+<h1>Up, up and away!</h1>
+<div style="margin:25px 0">
+<span class="balloon">🎈</span><span class="balloon">🎀</span>
+<span class="balloon">🎈</span><span class="balloon">💗</span>
+</div>
+<p>May all your wishes float up to the sky and find their way to you.</p>
+<p>Sending you endless happiness and a sky full of love! 💕</p>
+<div class="stickers">☁️ 🦋 ✨</div>
+</div>
+</section>
+
+<!-- 5 CAKE -->
+<section class="page" id="p4">
+<div class="card">
+<div class="decor">🍓 🎀 🍒</div>
+<h1>Make a birthday wish!</h1>
+<div style="font-size:6rem;animation:bob 2s infinite">🎂</div>
+<p>A cake as sweet as you!</p>
+<p>May this year bring you beautiful memories, exciting adventures and countless reasons to smile.</p>
+<div class="stickers">🧁 🍰 🍓</div>
+</div>
+</section>
+
+<!-- 6 FLOWERS -->
+<section class="page" id="p5">
+<div class="card">
+<div class="decor">🌷 🌸 🎀 🌸 🌷</div>
+<h1>A little garden for you</h1>
+<div style="font-size:3.5rem;line-height:1.8">🌷 🌼 🌸<br>🌻 💐 🌷</div>
+<p>Sending you a garden full of flowers because you deserve all the beauty and sweetness in the world.</p>
+<p>Keep blooming, shining and being wonderfully YOU! 🌷</p>
+</div>
+</section>
+
+<!-- 7 CAT COMPLIMENTS -->
+<section class="page" id="p6">
+<div class="card">
+<div class="decor">🐱 💗 🐱</div>
+<h1>Officially paw-some!</h1>
+<img class="gif" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Cat GIF">
+<p>Here are some things you should always remember:</p>
+<p>♡ You make ordinary moments special.</p>
+<p>♡ You deserve kindness and happiness.</p>
+<p>♡ Your smile makes the day brighter.</p>
+<p>♡ Never stop being your lovely self!</p>
+</div>
+</section>
+
+<!-- 8 BUTTERFLIES -->
+<section class="page" id="p7">
+<div class="card">
+<div class="decor">🦋 ✨ 🦋</div>
+<h1>Dream among the stars</h1>
+<div style="font-size:3.5rem;line-height:1.8">🦋 ⭐ 🌙 🦋<br>✨ ☁️ ✨</div>
+<p>May your dreams grow bigger, your days grow brighter and your world always be full of little magical moments.</p>
+<p>Keep sparkling, birthday girl! ✨</p>
+</div>
+</section>
+
+<!-- 9 LETTER -->
+<section class="page" id="p8">
+<div class="card">
+<div class="decor">💌 🌷 🎀</div>
+<h1>A little letter for you</h1>
+<div class="letter">
+Dear Maa'ab, 💗
+<p>Happy Birthday! I hope your special day is as lovely as you are. I wish you so much happiness, laughter, success and unforgettable memories.</p>
+<p>May every new day bring something beautiful into your life. Always keep smiling, keep dreaming and never forget how special you are.</p>
+<p>Have the most amazing birthday ever!</p>
+<p>Lots of love, 🎀</p>
+</div>
+<div class="decor">💗 🌸 💗</div>
+</div>
+</section>
+
+<!-- 10 MESSAGE JAR -->
+<section class="page" id="p9">
+<div class="card">
+<div class="decor">🎀 🫙 ✨</div>
+<h1>A jar full of love</h1>
+<p>Pick a little note and see what's inside!</p>
+<div style="font-size:4rem">🫙</div>
+<div class="notes">
+<button class="note" onclick="showNote(0)">💗 Note 1</button>
+<button class="note" onclick="showNote(1)">🌷 Note 2</button>
+<button class="note" onclick="showNote(2)">✨ Note 3</button>
+<button class="note" onclick="showNote(3)">🎀 Note 4</button>
+<button class="note" onclick="showNote(4)">🐱 Note 5</button>
+<button class="note" onclick="showNote(5)">🦋 Note 6</button>
+</div>
+<div id="noteMessage">Your little message will appear here ♡</div>
+</div>
+</section>
+
+<!-- 11 FINALE AND QUIZ -->
+<section class="page" id="p10">
+<div class="card">
+<div class="decor">🎉 🎀 🎉</div>
+<h1>One last birthday surprise!</h1>
+<img class="gif" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Birthday cat GIF">
+<p>Let's have a tiny birthday quiz!</p>
+<h2>What's the best part of today?</h2>
+<div id="quizOptions">
+<button class="quiz-option" onclick="answer(this)">🎂 Birthday cake</button>
+<button class="quiz-option" onclick="answer(this)">🎁 Presents</button>
+<button class="quiz-option" onclick="answer(this)">💗 All the love</button>
+</div>
+<p id="quizResult"></p>
+<div id="finalMessage" style="display:none">
+<h2>HAPPY BIRTHDAY MAA'AB!! 💗</h2>
+<p>Hope your day is filled with magic, laughter and all your favourite things!</p>
+<div class="decor">🎀 🐱 🎂 🦋 💗</div>
+</div>
+</div>
+</section>
+
+<div class="nav" id="nav">
+<button class="btn alt" onclick="previousPage()">← Back</button>
+<button class="btn" id="next" onclick="nextPage()">Next ♡ →</button>
+</div>
+
+<script>
+let current=0;
+const total=11;
+
+function displayPage(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ current=n;
+ document.getElementById('nav').style.display=n>0?'flex':'none';
+ document.getElementById('progress').style.display=n>0?'block':'none';
+ document.getElementById('fill').style.width=(n/(total-1)*100)+'%';
+ document.getElementById('next').textContent=n===total-1?'Start again ♡':'Next ♡ →';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function unlock(){
+ if(document.getElementById('password').value==='1234'){
+  displayPage(1);
+ }else{
+  document.getElementById('error').textContent='Oops! Try again, birthday girl 💗';
+ }
+}
+document.getElementById('password').addEventListener('keydown',e=>{
+ if(e.key==='Enter')unlock();
+});
+function nextPage(){displayPage(current===total-1?1:current+1)}
+function previousPage(){if(current>1)displayPage(current-1)}
+
+const messages=[
+ "You deserve all the happiness in the world! 💗",
+ "Never forget how special and wonderful you are. 🌷",
+ "May all your biggest dreams come true. ✨",
+ "Keep smiling and spreading your lovely energy. 🎀",
+ "Sending you a thousand tiny kitten hugs! 🐱",
+ "May your life always be colourful and magical. 🦋"
+];
+function showNote(i){
+ document.getElementById('noteMessage').textContent=messages[i];
+}
+function answer(button){
+ document.querySelectorAll('.quiz-option').forEach(b=>b.classList.remove('selected'));
+ button.classList.add('selected');
+ document.getElementById('quizResult').textContent=
+ 'Correct answer: ALL OF IT! You deserve the best birthday ever! 💗';
+ document.getElementById('finalMessage').style.display='block';
+}
+</script>
+</body>
+</html>
